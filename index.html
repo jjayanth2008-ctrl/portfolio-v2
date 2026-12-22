@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayanth J — B.E. EEE Engineering Workbench Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. PIN-HEADER NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-chip">JJ</div>
+        <div class="brand-text">
+          <span class="brand-title">JAYANTH_J</span>
+          <span class="brand-sub">B.E. EEE // KPRIET</span>
+        </div>
+      </a>
+
+      <!-- Arduino Digital Pin Header Strip -->
+      <nav class="pin-strip" aria-label="Primary Navigation">
+        <a href="#home" class="pin-link active" data-section="home"><span class="smd-led"></span>D2:HOME</a>
+        <a href="#robot" class="pin-link" data-section="robot"><span class="smd-led"></span>D3:ROBOT</a>
+        <a href="#workbench" class="pin-link" data-section="workbench"><span class="smd-led"></span>D4:WORKBENCH</a>
+        <a href="#sih" class="pin-link" data-section="sih"><span class="smd-led"></span>D5:SIH</a>
+        <a href="#timeline" class="pin-link" data-section="timeline"><span class="smd-led"></span>D6:TIMELINE</a>
+        <a href="#contact" class="pin-link" data-section="contact"><span class="smd-led"></span>TX:CONTACT</a>
+      </nav>
+
+      <!-- Onboard Pin 13 LED, Theme Switch, Audio Synth Toggle -->
+      <div class="nav-controls">
+        <div class="pin13-badge" title="Run 'blink' in Serial Monitor to flash PIN 13">
+          <span id="pin13Led" class="pin13-led"></span>
+          <span>PIN 13 [L]</span>
+        </div>
+
+        <button id="themeToggle" type="button" class="hw-toggle-btn" title="Switch between LAB DARK and SCHEMATIC modes">
+          <span class="dot"></span>
+          <span id="themeLabel">LAB DARK</span>
+        </button>
+
+        <button id="audioToggle" type="button" class="hw-toggle-btn" title="Toggle Web Audio mechanical clicks and beeps">
+          <span class="dot"></span>
+          <span id="audioLabel">AUDIO: OFF</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <div class="mobile-drawer-grid">
+        <a href="#home" class="mobile-nav-link"><span class="smd-led"></span>D2:HOME</a>
+        <a href="#robot" class="mobile-nav-link"><span class="smd-led"></span>D3:ROBOT</a>
+        <a href="#workbench" class="mobile-nav-link"><span class="smd-led"></span>D4:WORKBENCH</a>
+        <a href="#sih" class="mobile-nav-link"><span class="smd-led"></span>D5:SIH</a>
+        <a href="#timeline" class="mobile-nav-link"><span class="smd-led"></span>D6:TIMELINE</a>
+        <a href="#contact" class="mobile-nav-link"><span class="smd-led"></span>TX:CONTACT</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="home" class="hero">
+    <canvas id="heroCanvas"></canvas>
+
+    <div class="container hero-grid">
+      <!-- Left Column: Identity & Career Objective -->
+      <div>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>OPEN TO INTERNSHIPS &amp; HARDWARE COLLABS</span>
+        </div>
+
+        <h1 class="hero-name">Jayanth J</h1>
+        <p class="hero-role">First-Year B.E. Electrical and Electronics Engineering (EEE)</p>
+        <p class="hero-college">KPR Institute of Engineering and Technology · Salem, Tamil Nadu</p>
+
+        <p class="hero-objective">
+          First-year Electrical and Electronics Engineering student with an interest in electrical systems, electronics, embedded systems, and Arduino-based projects. Interested in developing practical technical skills and gaining experience through projects, competitions, and internships.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#robot" class="btn-primary">
+            <span>Test Robot Simulator</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+
+          <button type="button" class="btn-secondary" onclick="copyText('j.jayanth2008@gmail.com', 'Email copied: j.jayanth2008@gmail.com')">
+            <span>j.jayanth2008@gmail.com</span>
+          </button>
+
+          <button type="button" class="btn-secondary" onclick="copyText('9363990200', 'Phone copied: 9363990200')">
+            <span>+91 9363990200</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Hardware Spec Sheet -->
+      <div class="hw-panel">
+        <div class="spec-header">
+          <div class="spec-dots">
+            <span style="background: var(--accent-emerald);"></span>
+            <span style="background: var(--accent-copper);"></span>
+            <span style="background: var(--text-muted); opacity: 0.45;"></span>
+          </div>
+          <span>HARDWARE SPEC SHEET // REV 1.0</span>
+        </div>
+
+        <div class="spec-body">
+          <div class="spec-row">
+            <span class="spec-key">MODEL</span>
+            <span class="spec-val">JAYANTH-J</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">PROGRAM</span>
+            <span class="spec-val">B.E. EEE · Year 1</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">CAMPUS</span>
+            <span class="spec-val">KPRIET</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">BASE</span>
+            <span class="spec-val">Salem, TN</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">CORE STACK</span>
+            <span class="spec-val" style="color: var(--accent-emerald);">Arduino · C · Circuits</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">VOLTAGE RAIL</span>
+            <span class="spec-val" style="color: var(--accent-copper);" id="voltageRail">5.00V REGULATED</span>
+          </div>
+        </div>
+
+        <div class="spec-footer">
+          <span>STATUS: <strong style="color: var(--accent-emerald);">ACTIVE</strong></span>
+          <span class="schematic-callout">DWG NO: EEE-01</span>
+          <span>BAUD: 9600</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SCROLL-REACTIVE OSCILLOSCOPE BAR ==================== -->
+  <div class="scope-bar-wrap" aria-label="Scroll-reactive oscilloscope waveform">
+    <div class="container scope-inner">
+      <div class="scope-meta">
+        <span class="scope-ch">CH1: 5.0V/div</span>
+        <span id="scopeModeLabel" class="scope-mode">DC REGULATED 5.0V</span>
+        <span id="scopeFreqLabel" class="scope-freq">0.0 Hz</span>
+      </div>
+      <div class="scope-canvas-box">
+        <canvas id="scopeCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. OBSTACLE AVOIDING ROBOT SIMULATOR + LIVE C CODE SYNC ==================== -->
+  <section id="robot" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">// D3 · FEATURED HARDWARE PROJECT</p>
+          <h2 class="section-title">Obstacle Avoiding Robot</h2>
+        </div>
+        <span class="schematic-callout">DIM: 240mm x 160mm CHASSIS // HC-SR04 + L298N</span>
+      </div>
+
+      <div class="robot-workbench">
+        <!-- Left Column: Interactive Ultrasonic Robot Arena -->
+        <div class="hw-panel" style="overflow: hidden;">
+          <div class="sim-toolbar">
+            <div class="sim-controls">
+              <button id="btnPlayPause" type="button" class="sim-btn">Pause</button>
+              <button id="btnResetArena" type="button" class="sim-btn">Reset Arena</button>
+              <button id="btnAddRandom" type="button" class="sim-btn">+ Obstacles</button>
+            </div>
+            <label class="threshold-control">
+              <span>TRIG &lt;</span>
+              <input id="thresholdSlider" type="range" min="15" max="45" value="24" />
+              <strong id="thresholdVal" style="color: var(--accent-copper);">24 cm</strong>
+            </label>
+          </div>
+
+          <div id="simArenaWrap" class="sim-arena-wrap">
+            <canvas id="robotCanvas"></canvas>
+            <div class="arena-hint">CLICK / TAP ARENA TO PLACE OR REMOVE OBSTACLES</div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="tel-box">
+              <div class="tel-label">SENSOR_DIST</div>
+              <div id="telDist" class="tel-value">68 cm</div>
+            </div>
+            <div class="tel-box">
+              <div class="tel-label">LEFT_MOTOR</div>
+              <div id="telLeftMotor" class="tel-value">FWD 100%</div>
+            </div>
+            <div class="tel-box">
+              <div class="tel-label">RIGHT_MOTOR</div>
+              <div id="telRightMotor" class="tel-value">FWD 100%</div>
+            </div>
+            <div class="tel-box">
+              <div class="tel-label">STATE</div>
+              <div id="telState" class="tel-value">FORWARD</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Synced Arduino C Code Panel -->
+        <div class="hw-panel code-panel">
+          <div class="spec-header">
+            <span style="color: var(--accent-emerald); font-weight: 700;">obstacle_bot.ino</span>
+            <span>ARDUINO UNO // LIVE SYNC</span>
+          </div>
+          <div class="code-body" id="codePanel">
+            <div class="code-line" data-line="1"><span class="ln">01</span><span class="cm">// Ultrasonic Obstacle Avoiding Rover</span></div>
+            <div class="code-line" data-line="2"><span class="ln">02</span><span class="kw">const int</span> TRIG = 9, ECHO = 10;</div>
+            <div class="code-line" data-line="3"><span class="ln">03</span><span class="kw">int</span> THRESHOLD = <span id="codeThresh">24</span>; <span class="cm">// cm</span></div>
+            <div class="code-line" data-line="4"><span class="ln">04</span></div>
+            <div class="code-line" data-line="5"><span class="ln">05</span><span class="kw">int</span> <span class="fn">measureDistance</span>() {</div>
+            <div class="code-line" data-line="6"><span class="ln">06</span>  <span class="fn">digitalWrite</span>(TRIG, HIGH);</div>
+            <div class="code-line" data-line="7"><span class="ln">07</span>  <span class="kw">long</span> dur = <span class="fn">pulseIn</span>(ECHO, HIGH);</div>
+            <div class="code-line" data-line="8"><span class="ln">08</span>  <span class="kw">return</span> dur * 0.034 / 2;</div>
+            <div class="code-line" data-line="9"><span class="ln">09</span>}</div>
+            <div class="code-line" data-line="10"><span class="ln">10</span></div>
+            <div class="code-line" data-line="11"><span class="ln">11</span><span class="kw">void</span> <span class="fn">loop</span>() {</div>
+            <div class="code-line" data-line="12"><span class="ln">12</span>  <span class="kw">int</span> distance = <span class="fn">measureDistance</span>();</div>
+            <div class="code-line" data-line="13"><span class="ln">13</span>  <span class="kw">if</span> (distance &lt; THRESHOLD) {</div>
+            <div class="code-line" data-line="14"><span class="ln">14</span>    <span class="fn">avoidObstacle</span>(); <span class="cm">// reverse + turn</span></div>
+            <div class="code-line" data-line="15"><span class="ln">15</span>  } <span class="kw">else</span> {</div>
+            <div class="code-line" data-line="16"><span class="ln">16</span>    <span class="fn">driveForward</span>();  <span class="cm">// cruise</span></div>
+            <div class="code-line" data-line="17"><span class="ln">17</span>  }</div>
+            <div class="code-line" data-line="18"><span class="ln">18</span>}</div>
+          </div>
+          <div class="spec-footer">
+            <span>EXEC: <strong id="codeExecStatus" style="color: var(--accent-emerald);">driveForward()</strong></span>
+            <span>MCU: ATmega328P</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Verified Engineering Highlights -->
+      <div class="project-highlights">
+        <div class="hw-panel highlight-item">
+          <span class="highlight-bullet"></span>
+          <span>Developed a basic autonomous robot capable of detecting obstacles using an <strong style="color: var(--text-primary);">ultrasonic sensor</strong>.</span>
+        </div>
+        <div class="hw-panel highlight-item">
+          <span class="highlight-bullet"></span>
+          <span>Used <strong style="color: var(--text-primary);">Arduino</strong> for controlling the robot and processing real-time distance readings.</span>
+        </div>
+        <div class="hw-panel highlight-item">
+          <span class="highlight-bullet" style="background: var(--accent-copper);"></span>
+          <span>Integrated <strong style="color: var(--text-primary);">motors and motor-driver circuitry</strong> for reliable bidirectional movement.</span>
+        </div>
+        <div class="hw-panel highlight-item">
+          <span class="highlight-bullet" style="background: var(--accent-copper);"></span>
+          <span>Implemented <strong style="color: var(--text-primary);">automatic direction changes</strong> whenever an obstacle is detected ahead.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. TECHNICAL SKILLS & "ON THE BREADBOARD" WORKBENCH ==================== -->
+  <section id="workbench" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">// D4 · COMPONENT BENCH &amp; MULTIMETER</p>
+          <h2 class="section-title">Technical Skills &amp; Breadboard Queue</h2>
+        </div>
+        <span class="schematic-callout">HOVER OR CLICK ANY DIP IC TO PROBE SPECS</span>
+      </div>
+
+      <div class="workbench-layout">
+        <!-- 6 DIP IC Skill Cards -->
+        <div class="dip-grid" id="dipGrid">
+          <div class="dip-card selected" data-skill="arduino">
+            <div class="dip-top"><span>IC-01 // MCU</span><span class="dip-rail">5.0V LOGIC</span></div>
+            <h3 class="dip-title">Arduino</h3>
+            <p class="dip-cat">Microcontroller Platform</p>
+          </div>
+
+          <div class="dip-card" data-skill="cprog">
+            <div class="dip-top"><span>IC-02 // FW</span><span class="dip-rail">3.3V / 5V</span></div>
+            <h3 class="dip-title">C Programming</h3>
+            <p class="dip-cat">Embedded Logic &amp; Firmware</p>
+          </div>
+
+          <div class="dip-card" data-skill="electrical">
+            <div class="dip-top"><span>IC-03 // PWR</span><span class="dip-rail">AC / DC</span></div>
+            <h3 class="dip-title">Basic Electrical Engineering</h3>
+            <p class="dip-cat">Core Electrical Systems</p>
+          </div>
+
+          <div class="dip-card" data-skill="electronics">
+            <div class="dip-top"><span>IC-04 // SIG</span><span class="dip-rail">3.3V / 5V</span></div>
+            <h3 class="dip-title">Basic Electronics</h3>
+            <p class="dip-cat">Semiconductors &amp; Components</p>
+          </div>
+
+          <div class="dip-card" data-skill="circuits">
+            <div class="dip-top"><span>IC-05 // HW</span><span class="dip-rail">5.0V DC</span></div>
+            <h3 class="dip-title">Basic Circuit Building</h3>
+            <p class="dip-cat">Breadboard &amp; Prototyping</p>
+          </div>
+
+          <div class="dip-card" data-skill="embedded">
+            <div class="dip-top"><span>IC-06 // SYS</span><span class="dip-rail">5.0V LOGIC</span></div>
+            <h3 class="dip-title">Embedded System Fundamentals</h3>
+            <p class="dip-cat">Hardware-Software Interfacing</p>
+          </div>
+        </div>
+
+        <!-- Digital Multimeter / Component Inspector -->
+        <aside class="hw-panel multimeter" aria-live="polite">
+          <div class="dmm-screen">
+            <div class="dmm-header">
+              <span>DIGITAL MULTIMETER // PROBE</span>
+              <span>AUTO-RANGE</span>
+            </div>
+            <div id="dmmName" class="dmm-reading">Arduino</div>
+            <div id="dmmRail" class="dmm-rail">RAIL: 5.0V LOGIC · MCU</div>
+          </div>
+          <p id="dmmNote" class="dmm-note">
+            Hands-on experience programming Arduino boards to read ultrasonic sensors, drive DC motors through motor-driver circuitry, and execute autonomous control loops.
+          </p>
+        </aside>
+      </div>
+
+      <!-- On the Breadboard: Areas of Interest -->
+      <div class="hw-panel" style="padding: 1.5rem;">
+        <div class="section-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <p class="section-eyebrow" style="margin-bottom: 0.25rem;">ON THE BREADBOARD // LAB QUEUE</p>
+            <h3 style="font-size: 1.35rem;">Areas of Interest</h3>
+          </div>
+          <span class="mono" style="font-size: 0.72rem; color: var(--text-muted);">6 ACTIVE TRACKS</span>
+        </div>
+
+        <div class="breadboard-grid">
+          <div class="bb-item">
+            <span class="bb-name">Robotics</span>
+            <span class="bb-status deployed">● DEPLOYED</span>
+          </div>
+          <div class="bb-item">
+            <span class="bb-name">Arduino &amp; Microcontrollers</span>
+            <span class="bb-status active">● ACTIVE LAB</span>
+          </div>
+          <div class="bb-item">
+            <span class="bb-name">Embedded Systems</span>
+            <span class="bb-status active">● ACTIVE LAB</span>
+          </div>
+          <div class="bb-item">
+            <span class="bb-name">Electrical &amp; Electronics Engineering</span>
+            <span class="bb-status active">● ACTIVE LAB</span>
+          </div>
+          <div class="bb-item">
+            <span class="bb-name">Electronics Projects</span>
+            <span class="bb-status exploring">● EXPLORING</span>
+          </div>
+          <div class="bb-item">
+            <span class="bb-name">Automation</span>
+            <span class="bb-status exploring">● EXPLORING</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SMART INDIA HACKATHON (SIH) SYSTEM TEARDOWN ==================== -->
+  <section id="sih" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">// D5 · COMPETITION &amp; RECOGNITION</p>
+          <h2 class="section-title">Smart India Hackathon (SIH)</h2>
+        </div>
+        <span class="schematic-callout">BLOCK DIAGRAM // 3-STAGE SIGNAL FLOW</span>
+      </div>
+
+      <div class="hw-panel sih-card">
+        <div class="sih-top">
+          <div>
+            <div class="sih-badge">COLLEGE-LEVEL SELECTION // VERIFIED</div>
+            <h3 style="font-size: 1.55rem; margin-bottom: 0.35rem;">Technical Solution Development</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem; max-width: 65ch;">
+              Selected at the college-level selection for Smart India Hackathon and participated in developing a technical solution for the given problem statement.
+            </p>
+          </div>
+        </div>
+
+        <div class="sih-grid">
+          <!-- Interactive 3-Tab Breakdown -->
+          <div>
+            <div class="sih-tabs" role="tablist">
+              <button type="button" class="sih-tab active" data-stage="0">01 // Problem Framing</button>
+              <button type="button" class="sih-tab" data-stage="1">02 // Solution Architecture</button>
+              <button type="button" class="sih-tab" data-stage="2">03 // Key Takeaways</button>
+            </div>
+
+            <div class="sih-tab-content" id="sihTabContent">
+              <h4>01 // Problem Framing</h4>
+              <p>Analyzed the assigned Smart India Hackathon problem statement, identified core real-world constraints, and defined measurable technical inputs required for a practical engineering prototype.</p>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Signal-Flow Block Diagram -->
+          <div class="sih-diagram-box">
+            <svg viewBox="0 0 460 150" width="100%" height="auto" role="img" aria-label="SIH Signal Flow Block Diagram">
+              <!-- Connecting Traces -->
+              <line x1="138" y1="75" x2="172" y2="75" stroke="var(--accent-copper)" stroke-width="2" stroke-dasharray="4 3" />
+              <line x1="288" y1="75" x2="322" y2="75" stroke="var(--accent-emerald)" stroke-width="2" stroke-dasharray="4 3" />
+
+              <!-- Stage 0: Input / Sensors -->
+              <g id="svgStage0" style="cursor: pointer;" onclick="selectSihStage(0)">
+                <rect x="12" y="34" width="126" height="82" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-copper)" stroke-width="2.2" />
+                <text x="75" y="64" text-anchor="middle" fill="var(--accent-copper)" font-family="JetBrains Mono" font-size="10" font-weight="700">STAGE 01</text>
+                <text x="75" y="84" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk" font-size="12" font-weight="700">INPUT / SENSORS</text>
+                <text x="75" y="101" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="9">Problem Signals</text>
+              </g>
+
+              <!-- Stage 1: Controller / Logic -->
+              <g id="svgStage1" style="cursor: pointer;" onclick="selectSihStage(1)">
+                <rect x="172" y="34" width="116" height="82" rx="10" fill="var(--bg-elevated)" stroke="var(--border-subtle)" stroke-width="1.6" />
+                <text x="230" y="64" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="10" font-weight="700">STAGE 02</text>
+                <text x="230" y="84" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk" font-size="12" font-weight="700">CONTROLLER</text>
+                <text x="230" y="101" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="9">Logic &amp; Control</text>
+              </g>
+
+              <!-- Stage 2: Actuation / Output -->
+              <g id="svgStage2" style="cursor: pointer;" onclick="selectSihStage(2)">
+                <rect x="322" y="34" width="126" height="82" rx="10" fill="var(--bg-elevated)" stroke="var(--border-subtle)" stroke-width="1.6" />
+                <text x="385" y="64" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="10" font-weight="700">STAGE 03</text>
+                <text x="385" y="84" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk" font-size="12" font-weight="700">OUTPUT / ACTION</text>
+                <text x="385" y="101" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="9">Validated Solution</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. EDUCATION — ANIMATED PCB TRACE TIMELINE ==================== -->
+  <section id="timeline" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">// D6 · ACADEMIC PCB TRACE</p>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <span class="schematic-callout">COPPER TRACE // 3 SOLDER-PAD NODES</span>
+      </div>
+
+      <div class="pcb-timeline" id="pcbTimeline">
+        <div class="pcb-trace-bg"></div>
+        <div class="pcb-trace-fill"></div>
+
+        <!-- Node 1: B.E. EEE -->
+        <div class="hw-panel edu-node">
+          <span class="solder-pad"></span>
+          <div class="edu-top">
+            <h3 style="font-size: 1.2rem;">B.E. Electrical and Electronics Engineering (EEE)</h3>
+            <span class="edu-status">Currently Pursuing · First Year</span>
+          </div>
+          <p class="edu-inst" style="margin-bottom: 0;">KPR Institute of Engineering and Technology</p>
+        </div>
+
+        <!-- Node 2: Higher Secondary (12th) -->
+        <div class="hw-panel edu-node">
+          <span class="solder-pad"></span>
+          <div class="edu-top">
+            <h3 style="font-size: 1.2rem;">Higher Secondary Education (12th)</h3>
+            <span class="edu-status" style="background: var(--accent-copper-dim); color: var(--accent-copper);">Completed</span>
+          </div>
+          <p class="edu-inst">Holy Cross Matriculation Higher Secondary School, Salem</p>
+          <div class="gauge-wrap">
+            <div class="gauge-meta">
+              <span style="color: var(--text-muted);">SCORE GAUGE</span>
+              <strong style="color: var(--accent-emerald);">85.83%</strong>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-bar" style="width: 85.83%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node 3: SSLC (10th) -->
+        <div class="hw-panel edu-node">
+          <span class="solder-pad"></span>
+          <div class="edu-top">
+            <h3 style="font-size: 1.2rem;">SSLC (10th)</h3>
+            <span class="edu-status" style="background: var(--accent-copper-dim); color: var(--accent-copper);">Completed</span>
+          </div>
+          <div class="gauge-wrap" style="margin-top: 0.75rem;">
+            <div class="gauge-meta">
+              <span style="color: var(--text-muted);">SCORE GAUGE</span>
+              <strong style="color: var(--accent-emerald);">83.4%</strong>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-bar" style="width: 83.4%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. CONTACT TERMINAL & FOOTER ==================== -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">// TX · ESTABLISH CONNECTION</p>
+          <h2 class="section-title">Contact Terminal</h2>
+        </div>
+        <span class="schematic-callout">SERIAL TX/RX // DIRECT LINK</span>
+      </div>
+
+      <div class="contact-grid">
+        <!-- One-Click Copy Cards -->
+        <div class="contact-cards">
+          <div class="hw-panel contact-card">
+            <div>
+              <div class="contact-label">EMAIL</div>
+              <div class="contact-val">j.jayanth2008@gmail.com</div>
+            </div>
+            <button type="button" class="sim-btn" onclick="copyText('j.jayanth2008@gmail.com', 'Email copied!')">Copy</button>
+          </div>
+
+          <div class="hw-panel contact-card">
+            <div>
+              <div class="contact-label">PHONE</div>
+              <div class="contact-val">9363990200</div>
+            </div>
+            <button type="button" class="sim-btn" onclick="copyText('9363990200', 'Phone number copied!')">Copy</button>
+          </div>
+
+          <div class="hw-panel contact-card">
+            <div>
+              <div class="contact-label">LOCATION</div>
+              <div class="contact-val">Salem, Tamil Nadu · KPRIET</div>
+            </div>
+            <button type="button" class="sim-btn" onclick="copyText('Salem, Tamil Nadu', 'Location copied!')">Copy</button>
+          </div>
+        </div>
+
+        <!-- Send Signal Form -->
+        <div class="hw-panel form-panel">
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName">Name</label>
+                <input id="fName" type="text" required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="fEmail">Email</label>
+                <input id="fEmail" type="email" required placeholder="you@domain.com" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom: 1.15rem;">
+              <label for="fMsg">Message</label>
+              <textarea id="fMsg" rows="3" required placeholder="Internships, hardware projects, or hackathon collaborations..."></textarea>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <button type="submit" class="btn-primary">Send Signal</button>
+              <a id="mailtoDirect" href="mailto:j.jayanth2008@gmail.com" class="btn-secondary">Open Mail Client</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      DESIGNED FOR JAYANTH J // B.E. EEE · KPRIET
+    </div>
+  </footer>
+
+  <!-- ==================== 8. INTERACTIVE ARDUINO SERIAL MONITOR (9600 BAUD) ==================== -->
+  <div class="serial-dock" id="serialDock">
+    <button type="button" class="serial-bar" id="serialToggleBtn">
+      <span class="serial-leds">
+        <span id="rxLed" class="rxtx-led"></span>
+        <span id="txLed" class="rxtx-led"></span>
+        <span>SERIAL MONITOR // 9600 BAUD</span>
+      </span>
+      <span id="serialCaret" style="color: var(--accent-copper);">▲ OPEN</span>
+    </button>
+
+    <div class="serial-drawer" id="serialDrawer">
+      <div class="serial-log" id="serialLog"></div>
+
+      <div class="serial-chips">
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('help')">help</button>
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('skills')">skills</button>
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('robot')">robot</button>
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('sih')">sih</button>
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('edu')">edu</button>
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('contact')">contact</button>
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('blink')">blink</button>
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('ping')">ping</button>
+        <button type="button" class="cmd-chip" onclick="runSerialCmd('clear')">clear</button>
+      </div>
+
+      <form class="serial-input-row" id="serialForm">
+        <span>&gt;</span>
+        <input id="serialInput" type="text" placeholder="Type command (e.g. blink, help)..." autocomplete="off" />
+        <button type="submit">SEND</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT WORKBENCH ENGINE ==================== -->
+  <script src="js/main.js"></script>
+</body>
+</html>
